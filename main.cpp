@@ -59,3 +59,10 @@ void doZeroCommands(Chip8& cpu, const uint16_t& code) {
 void do1NNN(Chip8& cpu, const uint16_t& NNN) {
     cpu.pc = NNN;
 }
+
+void do2NNN(Chip8& cpu, const uint16_t& NNN) {
+    if (cpu.sp >= 16) return;
+    cpu.stack[cpu.sp] = cpu.pc;
+    cpu.sp++;
+    cpu.pc = NNN;
+}
