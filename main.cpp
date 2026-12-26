@@ -55,3 +55,7 @@ void doZeroCommands(Chip8& cpu, const uint16_t& code) {
         break;
     }
 }
+
+void do1NNN(Chip8& cpu, const uint16_t& NNN) {
+    cpu.pc = NNN;
+}
