@@ -54,6 +54,7 @@ void doZeroCommands(Chip8& cpu, const uint16_t& code) {
     default:
         break;
     }
+    cpu.pc += 2;
 }
 
 void do1NNN(Chip8& cpu, const uint16_t& NNN) {
@@ -65,4 +66,28 @@ void do2NNN(Chip8& cpu, const uint16_t& NNN) {
     cpu.stack[cpu.sp] = cpu.pc;
     cpu.sp++;
     cpu.pc = NNN;
+}
+
+void do3NNN(Chip8& cpu, const uint16_t& NNN) {
+    uint8_t x = (NNN & 0xF00u) >> 8;
+    uint8_t NN = (NNN& 0x0FFu);
+    if (cpu.V[x] == NN) {
+        cpu.pc += 4;
+    }
+}
+
+void do4XNN(Chip8& cpu, const uint16_t& NNN) {
+    uint8_t x = (NNN & 0xF00u) >> 8;
+    uint8_t NN = (NNN& 0x0FFu);
+    if (cpu.V[x] != NN) {
+        cpu.pc += 4;
+    }
+}
+
+void do5XY0(Chip8& cpu, const uint16_t& XY0) {
+    uint8_t x = (XY0 & 0xF00) >> 8;
+    uint8_t y = (XY0 & 0x0F0) >> 4;
+    if (cpu.V[x] == cpu.V[y]) {
+        cpu.pc += 4;
+    }
 }
