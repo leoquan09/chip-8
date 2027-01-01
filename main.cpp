@@ -91,3 +91,9 @@ void do5XY0(Chip8& cpu, const uint16_t& XY0) {
         cpu.pc += 4;
     }
 }
+
+void do6xkk(Chip8& cpu, const uint16_t& XKK) {
+    uint8_t x = (XKK & 0xf00) >> 8;
+    uint16_t kk = (XKK & 0x0ff);
+    cpu.V[x] = kk;
+}
